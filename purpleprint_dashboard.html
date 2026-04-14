@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PurplePrint — Customer Journey Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  @keyframes fadeIn  { from { opacity:0; transform:translateY(6px)  } to { opacity:1; transform:translateY(0) } }
+  @keyframes slideIn { from { opacity:0; transform:translateX(-8px) } to { opacity:1; transform:translateX(0) } }
+
+  /* ── Tokens ── */
+  :root {
+    --canvas:   #F5F4F0;
+    --surface:  #FFFFFF;
+    --surface2: #F0EFEB;
+    --border:   rgba(0,0,0,0.07);
+    --border-md:rgba(0,0,0,0.11);
+    --text-1:   #1A1917;
+    --text-2:   #5C5A55;
+    --text-3:   #9C9A94;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.09), 0 2px 6px rgba(0,0,0,0.05);
+    /* desaturated accent palette */
+    --indigo:   #6366F1;
+    --violet:   #8B5CF6;
+    --pink:     #EC4899;
+    --orange:   #F97316;
+    --teal:     #14B8A6;
+    --blue:     #3B82F6;
+    --green:    #10B981;
+    --amber:    #F59E0B;
+    --red:      #EF4444;
+  }
+
+  html, body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--canvas);
+    min-height: 100vh;
+    color: var(--text-1);
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: 'Inter Tight', -apple-system, sans-serif; }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 2px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-md {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+  }
+</style>
+</head>
+<body>
+
+<div id="app" style="min-height:100vh;">
+
+  <!-- Header -->
+  <div style="background:var(--surface);border-bottom:1px solid var(--border);padding:14px 32px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);">
+    <div style="display:flex;align-items:center;justify-content:space-between;max-width:1360px;margin:0 auto;flex-wrap:wrap;gap:12px;">
+      <div style="display:flex;align-items:baseline;gap:10px;">
+        <div style="font-size:18px;font-weight:700;color:var(--indigo);letter-spacing:-0.03em;">PurplePrint</div>
+        <div style="font-size:11px;color:var(--text-3);letter-spacing:0.01em;">Customer journey insights · Pandora brands · Updated 30/9/2025</div>
+      </div>
+      <div id="verticalSwitcher" style="display:flex;gap:2px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;"></div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div style="max-width:1360px;margin:0 auto;padding:24px 32px 80px;">
+
+    <div id="stagesRow" style="display:flex;gap:10px;margin-bottom:20px;"></div>
+
+    <div id="stageDetail" style="display:none;animation:fadeIn 0.3s ease;">
+
+      <!-- Steps -->
+      <div id="stepsRow" style="display:flex;gap:3px;margin-bottom:16px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:3px;"></div>
+
+      <!-- JTBD accordion -->
+      <div class="card" style="margin-bottom:14px;overflow:hidden;">
+        <button onclick="toggleJTBD()" style="width:100%;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;border:none;background:transparent;cursor:pointer;color:var(--text-1);">
+          <span style="font-size:13px;font-weight:600;">💡 Why do users come here?</span>
+          <span id="jtbdArrow" style="font-size:10px;color:var(--text-3);transition:transform 0.2s;display:inline-block;">▼</span>
+        </button>
+        <div id="jtbdBody" style="display:none;padding:0 18px 16px;border-top:1px solid var(--border);">
+          <div style="display:flex;gap:20px;flex-wrap:wrap;padding-top:14px;">
+            <div style="flex:1;min-width:140px;">
+              <div style="font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Functional</div>
+              <div style="font-size:12.5px;color:var(--text-2);line-height:1.7;">• To save efforts<br>• To save time<br>• To narrow down options<br>• To find offers &amp; discounts</div>
+            </div>
+            <div style="flex:1;min-width:140px;">
+              <div style="font-size:10px;font-weight:700;color:var(--violet);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Emotional</div>
+              <div style="font-size:12.5px;color:var(--text-2);line-height:1.7;">• To satisfy craving &amp; self-treat<br>• To discover new foods<br>• Get inspired exploring</div>
+            </div>
+            <div style="flex:1;min-width:140px;">
+              <div style="font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Social</div>
+              <div style="font-size:12.5px;color:var(--text-2);line-height:1.7;">• To order with/for someone<br>• To celebrate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screens -->
+      <div id="screensSection" style="display:none;">
+        <div class="card-md" style="padding:20px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div style="font-size:13px;font-weight:600;color:var(--text-1);">🎬 Storyboard &amp; 📱 Product screens</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button id="clearBtn" onclick="clearScreens()" style="display:none;font-size:11px;color:var(--text-2);background:var(--surface2);border:1px solid var(--border-md);padding:4px 12px;border-radius:7px;cursor:pointer;">Clear</button>
+              <span id="screenHint" style="font-size:11px;color:var(--text-3);">Select screens to filter</span>
+            </div>
+          </div>
+          <div id="screensRow" style="display:flex;gap:14px;overflow-x:auto;padding-bottom:4px;"></div>
+        </div>
+      </div>
+
+      <!-- Lens tabs -->
+      <div id="lensTabs" style="display:flex;margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);"></div>
+
+      <!-- User type filter -->
+      <div style="display:flex;gap:6px;margin-bottom:14px;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--text-3);font-weight:500;">User type:</span>
+        <div id="userFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+      </div>
+
+      <!-- Insight cards -->
+      <div id="insightCards" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+
+      <!-- Legend -->
+      <div id="legend" style="display:none;margin-top:14px;padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;flex-wrap:wrap;gap:18px;justify-content:center;box-shadow:var(--shadow-sm);"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCREENS = [
+  { id:"home",            name:"Homescreen",       shortName:"Home",       color:"#6366F1" },
+  { id:"search",          name:"Search & Filters",  shortName:"Search",     color:"#8B5CF6" },
+  { id:"restaurant-list", name:"Restaurant List",   shortName:"Resto list", color:"#A855F7" },
+  { id:"restaurant-page", name:"Restaurant Page",   shortName:"Resto page", color:"#D946EF" },
+  { id:"menu",            name:"Menu / Dish view",  shortName:"Menu",       color:"#EC4899" },
+  { id:"deals",           name:"Deals & Vouchers",  shortName:"Deals",      color:"#F97316" },
+  { id:"cart-review",     name:"Cart & Review",     shortName:"Cart",       color:"#10B981" },
+  { id:"checkout",        name:"Checkout",          shortName:"Checkout",   color:"#14B8A6" },
+];
+const STAGES = [
+  { id:1, name:"Awareness & Exploration", color:"#6366F1", steps:[{ id:"awareness", name:"Awareness & exploration", easeOfUse:49.1, screenIds:["home"] }] },
+  { id:2, name:"Ordering", color:"#8B5CF6",
+    steps:[
+      { id:"discovery", name:"Discovery", easeOfUse:49.1, screenIds:["home","search","restaurant-list"] },
+      { id:"selection", name:"Selection", easeOfUse:64.2, screenIds:["restaurant-page","menu","deals"] },
+      { id:"review",    name:"Review",    easeOfUse:69.4, screenIds:["cart-review"] },
+      { id:"order",     name:"Order",     easeOfUse:62.2, screenIds:["checkout"] },
+    ]},
+  { id:3, name:"Post ordering",     color:"#EC4899", steps:[{ id:"post-order", name:"Post order",      easeOfUse:73.2, screenIds:[] }] },
+  { id:4, name:"Order fulfillment", color:"#10B981", steps:[
+    { id:"tracking", name:"Order tracking", easeOfUse:66.2, screenIds:[] },
+    { id:"delivery", name:"Delivery",       easeOfUse:71.0, screenIds:[] },
+  ]},
+  { id:5, name:"Feedback", color:"#F97316", steps:[{ id:"ratings", name:"Ratings", easeOfUse:68.5, screenIds:[] }] },
+];
+const VERTICALS = [
+  { id:"multi",  label:"Multi-vertical", icon:"◫" },
+  { id:"food",   label:"Food delivery",  icon:"🍴" },
+  { id:"qcom",   label:"Q-Commerce",     icon:"⚡" },
+  { id:"pickup", label:"Pick-up",        icon:"📦" },
+];
+const USER_TYPES = ["All","New user","Existing user"];
+const TYPE_META = {
+  pain:        { label:"Pain point",  dot:"#EF4444", bg:"#FEF2F2", border:"#FECACA", text:"#B91C1C" },
+  observation: { label:"Observation", dot:"#8B5CF6", bg:"#F5F3FF", border:"#DDD6FE", text:"#6D28D9" },
+  opportunity: { label:"Opportunity", dot:"#F59E0B", bg:"#FFFBEB", border:"#FDE68A", text:"#B45309" },
+};
+const TAG_COLORS = {
+  "New user":               { bg:"#EFF6FF", color:"#1D4ED8", border:"#BFDBFE" },
+  "Existing user":          { bg:"#F0FDF4", color:"#166534", border:"#BBF7D0" },
+  "New user, Existing user":{ bg:"#FFFBEB", color:"#92400E", border:"#FDE68A" },
+  "All":                    { bg:"#F9FAFB", color:"#6B7280", border:"#E5E7EB" },
+};
+const LENS_CONFIG = {
+  business:{ label:"Business", icon:"📊", accent:"#3B82F6", bg:"#EFF6FF" },
+  product: { label:"Product",  icon:"⚙️", accent:"#10B981", bg:"#F0FDF4" },
+  design:  { label:"Design",   icon:"🎨", accent:"#8B5CF6", bg:"#F5F3FF" },
+};
+const INSIGHTS = [
+  { id:"p1",  text:"Users face issues with inaccurate search results when looking for a cuisine or q-comm items", source:"Fix The Basics Recurrent Issue", tag:"Existing user", type:"pain", screens:["search","home"], lens:"product" },
+  { id:"p2",  text:"Users (esp. new to the platform) are confused between verticals (Shops & Mart)", source:"#246 New Customer Journey Map, Fix The Basics Report 5", tag:"New user", type:"pain", screens:["home"], lens:"product" },
+  { id:"p3",  text:"Users are not as satisfied as competitors when it comes to visual information / viewing dish images on menu", source:"Voice of Customer 4 data, SEQ dashboard", tag:"Existing user", type:"pain", screens:["menu","restaurant-page"], lens:"business" },
+  { id:"p4",  text:"Nested dishes – Users do not understand from which restaurant the dishes come from", source:"UXR#286 Dish-led Discovery", tag:"Existing user", type:"pain", screens:["search","menu"], lens:"design" },
+  { id:"p5",  text:"Users are unable to sort quickly based on delivery fee", source:"Voice of Customer 4 data, SEQ dashboard", tag:"Existing user", type:"pain", screens:["restaurant-list","search"], lens:"product" },
+  { id:"p6",  text:"Nested dishes – Ranking is not relevant for users, and image quality is often not good enough", source:"UXR#286 Dish-led Discovery", tag:"Existing user", type:"pain", screens:["search","menu"], lens:"design" },
+  { id:"p7",  text:"Users face certain issues when trying to find dishes that they want", source:"Voice of Customer 4 data, SEQ dashboard", tag:"Existing user", type:"pain", screens:["menu","search"], lens:"product" },
+  { id:"p8",  text:"Users find Homescreen overwhelming or crowded due to swim-lanes, banners, categories or their irrelevance", source:"#246 New Customer Journey Map, Fix The Basics Recurring Issue, #153 Modular Homescreen", tag:"New user", type:"pain", screens:["home"], lens:"design" },
+  { id:"p9",  text:"Users have issues understanding Deals & Discounts — requirements unclear, more clarity needed", source:"Fix The Basics Report 5", tag:"Existing user", type:"pain", screens:["deals","home"], lens:"business" },
+  { id:"p10", text:"Voucher tag is not clear to New and Existing users", source:"#272 Price clarity moderated", tag:"New user, Existing user", type:"pain", screens:["deals","restaurant-page"], lens:"design" },
+  { id:"p11", text:"Users, especially new users, find the menu inaccessible — a11y improvements needed", source:"#246 New users Journey", tag:"New user", type:"pain", screens:["menu"], lens:"design" },
+  { id:"p12", text:"Users face issues with Campaign Banners and their content", source:"#246 New users Journey, #211 Vendor Recommendations", tag:"New user", type:"pain", screens:["home"], lens:"design" },
+  { id:"p13", text:"New users are unclear on incentive/voucher applicability (which vendors accept a voucher)", source:"#246 New users Journey", tag:"New user", type:"pain", screens:["deals","restaurant-list"], lens:"product" },
+  { id:"o1",  text:"Most of the time users know in advance the vertical they want to use", source:"Modular home screen, Map View Discovery", tag:"Existing user", type:"observation", screens:["home"], lens:"product" },
+  { id:"o2",  text:"Users that do not transact mainly drop off at the Homescreen (20% of users)", source:"Install to order project, New User Journey 1.0", tag:"New user", type:"observation", screens:["home"], lens:"business" },
+  { id:"o3",  text:"Users are often unaware and not using Favourite as an option", source:"#80UXR-Reorder, #249UXR – Favourite Restaurants", tag:"Existing user", type:"observation", screens:["home","restaurant-page"], lens:"product" },
+  { id:"o4",  text:"The main Homescreen JTBD for users is to narrow down options and avoid the choice paradox", source:"UXR#153 Modular HomeScreen", tag:"Existing user", type:"observation", screens:["home"], lens:"product" },
+  { id:"o5",  text:"Indecisive users check more restaurants in one session and are more likely to scroll through the whole menu", source:"UXR#44 Restaurant Discovery Stage 3", tag:"Existing user", type:"observation", screens:["restaurant-list","menu"], lens:"design" },
+  { id:"o6",  text:"Decisive and Indecisive users use search for different purposes", source:"UXR#44 Restaurant Discovery Stage 3", tag:"Existing user", type:"observation", screens:["search"], lens:"product" },
+  { id:"o7",  text:"Users' restaurant decision is based on price, cuisine, ratings & reviews", source:"Voice of Customer 4 dashboard", tag:"Existing user", type:"observation", screens:["restaurant-list","restaurant-page"], lens:"business" },
+  { id:"o8",  text:"'Your Restaurant' swimlanes are the primary reorder tool; Order History is secondary", source:"#291 UXR – Delivery Options, Past Order Journey", tag:"Existing user", type:"observation", screens:["home"], lens:"product" },
+  { id:"o9",  text:"New Deal category in Menu makes it easier for users to find and understand selected item deals", source:"#272 Price Clarity (Restaurants)", tag:"Existing user", type:"observation", screens:["menu","deals"], lens:"product" },
+  { id:"x1",  text:"Personalise information architecture based on decisiveness spectrum / user goals", source:"UXR#44 Restaurant Discovery", tag:"Existing user", type:"opportunity", screens:["home","restaurant-list"], lens:"design" },
+  { id:"x2",  text:"Provide more information / personalisation for healthy choices for health-conscious needs", source:"UXR#44, UXR#126, UXR239, Pillars Pilot Analysis", tag:"Existing user", type:"opportunity", screens:["home","menu","restaurant-page"], lens:"product" },
+  { id:"x3",  text:"Increase awareness of non-food delivery verticals", source:"Brand trackers", tag:"Existing user", type:"opportunity", screens:["home"], lens:"business" },
+  { id:"x4",  text:"Provide more personalised recommendations", source:"UXR#153 Modular home screen, UXR211 Vendor Recommendations", tag:"Existing user", type:"opportunity", screens:["home","restaurant-list"], lens:"product" },
+  { id:"x5",  text:"Improve swim-lane naming to make it more clear and consistent", source:"UXR211, #246 New users Journey", tag:"Existing user", type:"opportunity", screens:["home"], lens:"design" },
+  { id:"x6",  text:"Highlight non-monetary benefits (save time, save effort, get quality food)", source:"UXR#44 Restaurant Discovery", tag:"Existing user", type:"opportunity", screens:["home","restaurant-list"], lens:"business" },
+  { id:"x7",  text:"Recognise when a restaurant or dish matches a user's previous habits", source:"UXR#222 Vendor Tiles", tag:"Existing user", type:"opportunity", screens:["restaurant-list","restaurant-page"], lens:"product" },
+  { id:"x8",  text:"Offer vendor tiles with grid or carousel views for better picture and price visibility", source:"UXR#286 Dish-led Discovery", tag:"Existing user", type:"opportunity", screens:["restaurant-list"], lens:"design" },
+  { id:"x9",  text:"Introduce (personalised) dish-centred discovery", source:"UXR#222 Vendor Tiles, Product Vision 2025", tag:"Existing user", type:"opportunity", screens:["home","search","restaurant-list"], lens:"product" },
+  { id:"x10", text:"Introduce dish-led discovery early in the flow to aid decision making for less decisive users", source:"UXR#286 Dish-led Discovery", tag:"Existing user", type:"opportunity", screens:["home","search"], lens:"product" },
+  { id:"x11", text:"Introduce mood-based recommendations", source:"Product Vision 2025, UXR#239 GeoLocalisation Microsite", tag:"Existing user", type:"opportunity", screens:["home","search"], lens:"product" },
+  { id:"x12", text:"Highlight offers and social proof elements, especially for new users", source:"#246 New Customer Journey Map", tag:"New user", type:"opportunity", screens:["home","restaurant-list","restaurant-page"], lens:"business" },
+  { id:"x13", text:"Introduce dynamic favourites and improve visibility of the favourite icon", source:"Product Vision 2025, #249UXR", tag:"Existing user", type:"opportunity", screens:["home","restaurant-page"], lens:"design" },
+  { id:"x14", text:"Continue to improve filter visibility & results", source:"Fix The Basics Report 5, UXR#162", tag:"Existing user", type:"opportunity", screens:["search","restaurant-list"], lens:"design" },
+];
+
+let state = {
+  vertical:"food", selectedStage:null, selectedStep:null,
+  selectedScreens:[], activeLens:"business", userFilter:"All",
+  jtbdOpen:false, openCards:new Set(),
+};
+
+function getStepInsightCount(stepId) {
+  const step = STAGES.flatMap(s=>s.steps).find(s=>s.id===stepId);
+  return step ? INSIGHTS.filter(i=>i.screens.some(s=>(step.screenIds||[]).includes(s))).length : 0;
+}
+function getFilteredInsights() {
+  let pool = INSIGHTS.filter(i=>i.lens===state.activeLens);
+  if (state.selectedScreens.length) pool = pool.filter(i=>i.screens.some(s=>state.selectedScreens.includes(s)));
+  else if (state.selectedStep)      pool = pool.filter(i=>i.screens.some(s=>(state.selectedStep.screenIds||[]).includes(s)));
+  if (state.userFilter!=="All")     pool = pool.filter(i=>i.tag.includes(state.userFilter));
+  return pool;
+}
+function getLensCounts() {
+  let pool = INSIGHTS;
+  if (state.selectedScreens.length) pool = pool.filter(i=>i.screens.some(s=>state.selectedScreens.includes(s)));
+  else if (state.selectedStep)      pool = pool.filter(i=>i.screens.some(s=>(state.selectedStep.screenIds||[]).includes(s)));
+  if (state.userFilter!=="All")     pool = pool.filter(i=>i.tag.includes(state.userFilter));
+  return { business:pool.filter(i=>i.lens==="business").length, product:pool.filter(i=>i.lens==="product").length, design:pool.filter(i=>i.lens==="design").length };
+}
+
+/* Gauge — colour thresholds tuned for light bg */
+function easeColor(s) { return s<50?"#EF4444":s<65?"#F59E0B":s<75?"#3B82F6":"#10B981"; }
+function easeBg(s)    { return s<50?"#FEF2F2":s<65?"#FFFBEB":s<75?"#EFF6FF":"#F0FDF4"; }
+
+function easeGauge(score, size) {
+  const r=(size-8)/2, circ=2*Math.PI*r, offset=circ-(score/100)*circ, col=easeColor(score);
+  const fs = size<=36?9:size<=44?11:12;
+  return `<svg width="${size}" height="${size}" style="display:block;flex-shrink:0;transform:rotate(-90deg);">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="2.5"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="2.5"
+      stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" stroke-linecap="round"/>
+    <text x="${size/2}" y="${size/2}" text-anchor="middle" dominant-baseline="central"
+      style="transform:rotate(90deg);transform-origin:${size/2}px ${size/2}px;font-size:${fs}px;font-weight:700;fill:${col};font-family:'Inter Tight',-apple-system,sans-serif;">${score}%</text>
+  </svg>`;
+}
+
+/* ── Render ── */
+function renderVerticals() {
+  document.getElementById('verticalSwitcher').innerHTML = VERTICALS.map(v => {
+    const a = state.vertical===v.id;
+    return `<button onclick="selectVertical('${v.id}')" style="padding:6px 13px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:500;transition:all 0.2s;background:${a?'#fff':'transparent'};color:${a?'#1A1917':'#9C9A94'};box-shadow:${a?'0 1px 3px rgba(0,0,0,0.1)':'none'};">${v.icon} ${v.label}</button>`;
+  }).join('');
+}
+
+function renderStages() {
+  document.getElementById('stagesRow').innerHTML = STAGES.map(stage => {
+    const isActive = state.selectedStage?.id===stage.id;
+    const avgEase  = Math.round(stage.steps.reduce((s,st)=>s+st.easeOfUse,0)/stage.steps.length);
+    const total    = stage.steps.reduce((s,st)=>s+getStepInsightCount(st.id),0);
+    const col      = stage.color;
+    const bg       = easeBg(avgEase);
+
+    return `<div onclick="selectStage(${stage.id})"
+      onmouseenter="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.1),0 1px 4px rgba(0,0,0,0.06)';this.style.transform='translateY(-2px)';"
+      onmouseleave="this.style.boxShadow='${isActive?`0 4px 16px rgba(0,0,0,0.1),0 1px 4px rgba(0,0,0,0.06),inset 0 0 0 1.5px ${col}30`:'0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04)'}';this.style.transform='translateY(0)';"
+      style="flex:1;min-width:0;background:#fff;
+        border:1px solid ${isActive?col+'35':'rgba(0,0,0,0.07)'};
+        border-top:3px solid ${isActive?col:col+'40'};
+        border-radius:14px;padding:16px 16px 14px;cursor:pointer;transition:all 0.25s;
+        box-shadow:${isActive?`0 4px 16px rgba(0,0,0,0.1),0 1px 4px rgba(0,0,0,0.06),inset 0 0 0 1.5px ${col}30`:'0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04)'};">
+      <div style="font-size:9px;font-weight:700;color:${col};text-transform:uppercase;letter-spacing:0.12em;margin-bottom:5px;">Stage ${stage.id}</div>
+      <div style="font-size:13px;font-weight:600;color:#1A1917;line-height:1.3;margin-bottom:14px;">${stage.name}</div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px;">
+        ${easeGauge(avgEase, 44)}
+        <div style="font-size:8.5px;font-weight:600;color:#9C9A94;text-transform:uppercase;letter-spacing:0.08em;line-height:1.4;">Ease<br>of use</div>
+      </div>
+      <div style="font-size:10.5px;color:#9C9A94;display:flex;gap:6px;">
+        <span>${total} insight${total!==1?'s':''}</span><span>·</span><span>${stage.steps.length} step${stage.steps.length>1?'s':''}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSteps() {
+  if (!state.selectedStage) return;
+  document.getElementById('stepsRow').innerHTML = state.selectedStage.steps.map(step => {
+    const isActive = state.selectedStep?.id===step.id;
+    const count    = getStepInsightCount(step.id);
+    const col      = state.selectedStage.color;
+    return `<button onclick="selectStep('${step.id}')" style="flex:1;padding:12px 10px;border-radius:10px;border:none;cursor:pointer;transition:all 0.2s;
+      background:${isActive?'#fff':'transparent'};
+      color:${isActive?'#1A1917':'#9C9A94'};
+      box-shadow:${isActive?`0 1px 4px rgba(0,0,0,0.1),inset 0 0 0 1.5px ${col}35`:'none'};
+      border-bottom:${isActive?`2px solid ${col}`:'2px solid transparent'};">
+      <div style="font-size:12.5px;font-weight:600;">${step.name}</div>
+      <div style="font-size:10.5px;color:#9C9A94;margin-top:3px;">${count} insight${count!==1?'s':''}</div>
+      <div style="margin-top:8px;display:flex;justify-content:center;">${easeGauge(step.easeOfUse,36)}</div>
+    </button>`;
+  }).join('');
+}
+
+function renderScreens() {
+  const stepScreens = state.selectedStep ? SCREENS.filter(s=>(state.selectedStep.screenIds||[]).includes(s.id)) : [];
+  const sec = document.getElementById('screensSection');
+  if (!stepScreens.length) { sec.style.display='none'; return; }
+  sec.style.display='block';
+  document.getElementById('clearBtn').style.display  = state.selectedScreens.length?'block':'none';
+  document.getElementById('screenHint').textContent  = state.selectedScreens.length
+    ? `${state.selectedScreens.length} selected — combined insights below`
+    : 'Select screens to filter';
+
+  document.getElementById('screensRow').innerHTML = stepScreens.map((screen,i) => {
+    const isSel = state.selectedScreens.includes(screen.id);
+    const cnt   = INSIGHTS.filter(ins=>ins.screens.includes(screen.id)).length;
+    const col   = screen.color;
+    return `<div onclick="toggleScreen('${screen.id}')" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:160px;flex-shrink:0;animation:slideIn 0.3s ease ${(i*0.07).toFixed(2)}s both;">
+      <div style="display:flex;gap:6px;">
+        <!-- storyboard -->
+        <div style="width:90px;height:108px;border-radius:10px;
+          border:${isSel?`2px solid ${col}`:'1.5px solid rgba(0,0,0,0.08)'};
+          box-shadow:${isSel?`0 4px 14px ${col}25`:'0 1px 3px rgba(0,0,0,0.05)'};
+          transition:all 0.2s;position:relative;
+          background:${isSel?col+'0D':'#FAFAFA'};
+          display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;">
+          <div style="font-size:18px;opacity:${isSel?1:0.3};transition:opacity 0.2s;">🎬</div>
+          <span style="font-size:9px;color:${isSel?col:'#9C9A94'};font-weight:600;">Scene ${i+1}</span>
+          ${isSel?`<div style="position:absolute;top:6px;right:6px;width:17px;height:17px;border-radius:50%;background:${col};display:flex;align-items:center;justify-content:center;"><span style="color:#fff;font-size:9px;font-weight:700;">✓</span></div>`:''}
+        </div>
+        <!-- phone -->
+        <div style="width:48px;height:108px;border-radius:10px;
+          border:${isSel?`2px solid ${col}`:'1.5px solid rgba(0,0,0,0.08)'};
+          box-shadow:${isSel?`0 4px 14px ${col}25`:'0 1px 3px rgba(0,0,0,0.05)'};
+          transition:all 0.2s;position:relative;
+          background:${isSel?col+'08':'#FAFAFA'};overflow:hidden;">
+          <div style="height:10px;background:${col}12;border-bottom:1px solid ${col}20;display:flex;align-items:center;justify-content:center;">
+            <div style="width:12px;height:2px;border-radius:2px;background:${col}40;"></div>
+          </div>
+          <div style="padding:4px;display:flex;flex-direction:column;gap:2px;">
+            <div style="height:2.5px;width:70%;background:rgba(0,0,0,0.06);border-radius:2px;"></div>
+            <div style="height:2.5px;width:45%;background:rgba(0,0,0,0.04);border-radius:2px;"></div>
+            <div style="height:13px;background:${col}10;border-radius:3px;margin-top:3px;"></div>
+            <div style="height:8px;background:rgba(0,0,0,0.03);border-radius:3px;"></div>
+            <div style="height:8px;background:rgba(0,0,0,0.03);border-radius:3px;"></div>
+            <div style="height:8px;background:rgba(0,0,0,0.03);border-radius:3px;"></div>
+          </div>
+          ${isSel?`<div style="position:absolute;top:13px;right:2px;width:12px;height:12px;border-radius:50%;background:${col};display:flex;align-items:center;justify-content:center;"><span style="color:#fff;font-size:6px;font-weight:700;">✓</span></div>`:''}
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:11.5px;font-weight:${isSel?600:400};color:${isSel?col:'#5C5A55'};transition:all 0.2s;">${screen.name}</div>
+        <div style="font-size:10px;color:#9C9A94;margin-top:2px;">${cnt} insight${cnt!==1?'s':''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderLens() {
+  const counts = getLensCounts();
+  document.getElementById('lensTabs').innerHTML = Object.entries(LENS_CONFIG).map(([key,cfg]) => {
+    const isActive = state.activeLens===key;
+    return `<button onclick="selectLens('${key}')" style="flex:1;padding:14px 12px;border:none;cursor:pointer;transition:all 0.2s;
+      background:${isActive?cfg.bg:'transparent'};
+      border-bottom:2px solid ${isActive?cfg.accent:'transparent'};position:relative;">
+      <div style="font-size:13px;font-weight:${isActive?600:400};color:${isActive?cfg.accent:'#9C9A94'};">${cfg.icon} ${cfg.label}</div>
+      <div style="font-size:10.5px;color:${isActive?cfg.accent:'#C4C3BD'};margin-top:3px;">${counts[key]} insight${counts[key]!==1?'s':''}</div>
+    </button>`;
+  }).join('');
+}
+
+function renderUserFilters() {
+  document.getElementById('userFilters').innerHTML = USER_TYPES.map(ut => {
+    const a = state.userFilter===ut;
+    return `<button onclick="selectUserFilter('${ut}')" style="padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;
+      background:${a?'#1A1917':'transparent'};
+      color:${a?'#fff':'#9C9A94'};
+      border:1px solid ${a?'#1A1917':'rgba(0,0,0,0.1)'};">${ut}</button>`;
+  }).join('');
+}
+
+function renderCards() {
+  const insights  = getFilteredInsights();
+  const container = document.getElementById('insightCards');
+  if (!insights.length) {
+    container.innerHTML = `<div style="grid-column:1/-1;padding:48px 20px;text-align:center;background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+      <div style="font-size:28px;margin-bottom:10px;opacity:0.25;">📭</div>
+      <div style="font-size:14px;color:#9C9A94;">No ${LENS_CONFIG[state.activeLens].label.toLowerCase()} insights${state.userFilter!=="All"?` for "${state.userFilter}"`:''}${state.selectedScreens.length?' for selected screens':''}</div>
+      <div style="font-size:12px;color:#C4C3BD;margin-top:5px;">Try a different lens, user type, or screen selection</div>
+    </div>`;
+    document.getElementById('legend').style.display='none';
+    return;
+  }
+  container.innerHTML = insights.map((insight,i) => {
+    const tm     = TYPE_META[insight.type];
+    const tags   = insight.tag.split(', ');
+    const isOpen = state.openCards.has(insight.id);
+    const rels   = SCREENS.filter(s=>insight.screens.includes(s.id));
+    return `<div onclick="toggleCard('${insight.id}')"
+      onmouseenter="if(!${isOpen}){this.style.boxShadow='0 4px 14px rgba(0,0,0,0.09),0 1px 3px rgba(0,0,0,0.05)';this.style.borderColor='rgba(0,0,0,0.12)';}"
+      onmouseleave="if(!${isOpen}){this.style.boxShadow='0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04)';this.style.borderColor='rgba(0,0,0,0.07)';}"
+      style="background:#fff;
+        border:1px solid ${isOpen?'rgba(0,0,0,0.1)':'rgba(0,0,0,0.07)'};
+        border-left:3px solid ${tm.dot};
+        border-radius:12px;padding:14px 16px;
+        cursor:pointer;transition:all 0.2s;
+        animation:fadeIn 0.3s ease ${(i*0.04).toFixed(2)}s both;
+        box-shadow:${isOpen?'0 4px 14px rgba(0,0,0,0.09),0 1px 3px rgba(0,0,0,0.05)':'0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04)'};">
+      <div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;padding:2px 7px;border-radius:5px;background:${tm.bg};color:${tm.text};border:1px solid ${tm.border};">${tm.label}</span>
+        ${tags.map(t=>{const tc=TAG_COLORS[t.trim()]||TAG_COLORS["All"];return`<span style="font-size:10px;font-weight:500;padding:2px 7px;border-radius:5px;background:${tc.bg};color:${tc.color};border:1px solid ${tc.border};">${t.trim()}</span>`;}).join('')}
+        <span style="margin-left:auto;font-size:10px;color:#C4C3BD;display:inline-block;transform:${isOpen?'rotate(180deg)':'rotate(0)'};transition:transform 0.2s;">▼</span>
+      </div>
+      <p style="font-size:13px;line-height:1.65;color:#1A1917;margin:0;">${insight.text}</p>
+      ${isOpen?`<div style="margin-top:11px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.06);">
+        <p style="font-size:12px;color:#9C9A94;margin:0 0 8px;"><span style="font-weight:600;color:#5C5A55;">Source:</span> ${insight.source}</p>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+          <span style="font-size:10px;color:#9C9A94;">Screens:</span>
+          ${rels.map(s=>`<span style="font-size:10px;padding:1px 7px;border-radius:5px;background:#F5F4F0;color:#5C5A55;border:1px solid rgba(0,0,0,0.07);">${s.shortName}</span>`).join('')}
+        </div>
+      </div>`:''}
+    </div>`;
+  }).join('');
+
+  const tc = {};
+  insights.forEach(i=>{tc[i.type]=(tc[i.type]||0)+1;});
+  const legend = document.getElementById('legend');
+  const items  = Object.entries(TYPE_META).map(([type,cfg])=>{
+    const c=tc[type]||0; if(!c) return '';
+    return `<span style="font-size:12px;color:${cfg.text};font-weight:500;display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:3px;background:${cfg.dot};flex-shrink:0;"></span>${c} ${cfg.label}${c!==1?'s':''}</span>`;
+  }).filter(Boolean);
+  legend.style.display = items.length?'flex':'none';
+  legend.innerHTML = items.join('');
+}
+
+function render() {
+  renderVerticals();
+  renderStages();
+  const detail = document.getElementById('stageDetail');
+  if (state.selectedStage) {
+    detail.style.display='block';
+    renderSteps(); renderScreens(); renderLens(); renderUserFilters(); renderCards();
+  } else {
+    detail.style.display='none';
+  }
+}
+
+function selectVertical(id) { state.vertical=id;state.selectedStage=null;state.selectedStep=null;state.selectedScreens=[];state.userFilter='All';render(); }
+function selectStage(id) {
+  const stage=STAGES.find(s=>s.id===id);
+  if(state.selectedStage?.id===id){state.selectedStage=null;state.selectedStep=null;state.selectedScreens=[];}
+  else{state.selectedStage=stage;state.selectedStep=stage.steps[0];state.selectedScreens=[];}
+  state.openCards=new Set();render();
+}
+function selectStep(id)       { state.selectedStep=STAGES.flatMap(s=>s.steps).find(s=>s.id===id);state.selectedScreens=[];state.openCards=new Set();render(); }
+function toggleScreen(id)     { state.selectedScreens=state.selectedScreens.includes(id)?state.selectedScreens.filter(s=>s!==id):[...state.selectedScreens,id];state.openCards=new Set();render(); }
+function clearScreens()       { state.selectedScreens=[];state.openCards=new Set();render(); }
+function selectLens(key)      { state.activeLens=key;state.openCards=new Set();render(); }
+function selectUserFilter(ut) { state.userFilter=ut;state.openCards=new Set();render(); }
+function toggleCard(id)       { state.openCards.has(id)?state.openCards.delete(id):state.openCards.add(id);render(); }
+function toggleJTBD() {
+  state.jtbdOpen=!state.jtbdOpen;
+  document.getElementById('jtbdBody').style.display=state.jtbdOpen?'block':'none';
+  document.getElementById('jtbdArrow').style.transform=state.jtbdOpen?'rotate(180deg)':'rotate(0)';
+}
+
+render();
+</script>
+</body>
+</html>
